@@ -1,0 +1,46 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+
+class Solution {
+public:
+    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) {
+        ListNode* h1 = list1;
+        ListNode* h2 = list2;
+        ListNode* ans;
+        ListNode* ansHead;
+
+        if (!h1) return h2;
+        if (!h2) return h1;
+
+        if (h1->val < h2->val) { ans = h1; h1 = h1->next; }
+        else { ans = h2; h2 = h2->next; }
+
+        ansHead = ans;
+
+        while (h1 && h2){
+            if (h1->val < h2->val){
+                ans->next = h1;
+                ans = ans->next;
+                h1 = h1->next;
+            }
+            else{
+                ans->next = h2;
+                ans = ans->next;
+                h2 = h2->next;
+            }
+        }
+
+        if (h1 == nullptr) ans->next = h2;
+        else ans->next = h1;
+
+        return ansHead;
+    }
+};

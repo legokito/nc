@@ -1,0 +1,28 @@
+class Solution {
+public:
+    int carFleet(int target, vector<int>& position, vector<int>& speed) {
+        int size = position.size();
+
+        vector<pair<int, int>> cars(size);
+        for (int i = 0; i < size; i++){
+            cars[i] = {position[i], speed[i]};
+        }
+        sort(cars.begin(), cars.end());
+
+        vector<double> times(size);
+        for (int i = 0; i < size; i++){
+            times[i] = ((double)(target - cars[i].first) / cars[i].second);
+        }
+
+        int arrival_times;
+        for (int i = size-1; i >= 0; i--){
+            while (i > 0 && times[i] > times[i-1]){
+                times[i-1] = times[i];
+                i--;
+            }
+            arrival_times++;
+        }
+
+        return arrival_times > 0 ? arrival_times : 1;
+    }
+};
